@@ -1,0 +1,36 @@
+{
+  "experiment": "3+1D Rotating Bar Follow-Ups: Long-Time Fine-Grid Endurance & Cross-Potential Mass-Gap Universality",
+  "date_locked": "2026-12-01",
+  "parent_sealed_sha256": "fb205c3410864eca287b80ca5d1f1433928277a87c39c24f3b48703681bbd029",
+  "predictions": {
+    "F1_endurance_monodromy": {
+      "setup": "mono_a8 (V = sqrt(1+phi^2)-1), x0=11, b=11, vx=0.22, in-phase",
+      "runs": [
+        "112^3 L=56 dx=0.50 dt=0.0625 to T=10,000",
+        "168^3 L=56 dx=0.3333 dt=0.04 to T=6,000"
+      ],
+      "pass_criteria": [
+        "Survives as a single bound filled-core bar (e(0)/e_max > 0.90) through T=10,000 (112^3) and T=6,000 (168^3).",
+        "Monotonic rotation (mono > 0.99): >= 180 half-turns on 168^3 (t=300..6000) and >= 300 half-turns on 112^3 (t=300..10000).",
+        "Fine 168^3 agrees with 112^3 to within < 3% in L_z(t) and < 1% in Omega_bar through T=6,000.",
+        "Persistent right-handed circular GW polarization (Stokes V/I > 0.85 at +2*Omega_bar) in the late window t=4000..6000.",
+        "Measure explicitly whether tau_L(t) continues rising (power-law/asymptotic plateau) or levels off to a constant exponential decay rate."
+      ]
+    },
+    "F2_cross_potential_universality": {
+      "hypothesis": "The mass-gap selection mechanism (omega_2 = omega_0 + 2*Omega_bar < m = 1) is universal across distinct 3+1D real scalar potentials, not unique to axion monodromy alpha=0.5.",
+      "potentials_tested": [
+        "Logarithmic: V(phi) = 0.5*ln(1+phi^2) (seeds: log_a35, log_a60, log_a80)",
+        "T-model alpha-attractor: V(phi) = 0.5*tanh^2(phi) (seeds: tanh_a20, tanh_a30)",
+        "Polynomial phi^6: V(phi) = 0.5*phi^2 - 0.25*phi^4 + (g/6)*phi^6 (seeds: phi6_g28, phi6_g30)"
+      ],
+      "pass_criteria": [
+        "At least one distinct second potential produces a filled-core (e(0)/e_max > 0.80), monotonically rotating 3+1D bar (>= 20 half-turns over t=300..1600, mono > 0.95, q2_late >= 0.08, Omega_bar/omega_0 < 0.25).",
+        "Confirmed to obey omega_0 + 2*Omega_bar < 1.0 (or explain honestly if leaky).",
+        "Verified on fine grid (168^3, dx=0.333, dt=0.04) and bigger box (144^3, L=72, R_sp=30), with b=0 head-on (Lz=0, V/I=0) and phase=pi out-of-phase controls.",
+        "Emits circularly polarized GW siren (Stokes V/I > 0.80 at +2*Omega_bar)."
+      ]
+    }
+  },
+  "falsification_rule": "Report all negative/dispersing potentials honestly (including phi^6 if 3+1D phi^6 cannot sustain a grazing bar) and report exact late-time tau_L even if spin decays faster than expected."
+}

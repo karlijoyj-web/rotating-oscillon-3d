@@ -1,0 +1,37 @@
+{
+  "experiment": "3+1D Off-Axis Real-Scalar Oscillon Merger -> Filled-Core Rotating Bar & Persistent GW Siren",
+  "date_locked": "2026-12-01",
+  "models": [
+    {
+      "id": 1,
+      "name": "axion_monodromy_alpha_0.5",
+      "V": "sqrt(1 + phi^2) - 1",
+      "V_prime": "phi / sqrt(1 + phi^2)",
+      "seed_profile": "mono_a4.bin (aged t=3000, E=801.4, omega=0.8436, r_rms=3.26)"
+    },
+    {
+      "id": 0,
+      "name": "phi6_g0.26",
+      "V": "0.5*phi^2 - 0.25*phi^4 + (0.26/6)*phi^6",
+      "V_prime": "phi - phi^3 + 0.26*phi^5",
+      "seed_profile": "phi6_g26.bin (aged t=3000, E=209.8, omega=0.7917, r_rms=3.80)"
+    }
+  ],
+  "pass_criteria": {
+    "P1_filled_bound_core": "Single bound remnant with E_core(R=16) > 0.35 * E_init through T=2000 (scout) and T=4000+ (extended), and filled center: carrier-averaged e(0)/e_max > 0.25 (contrasting with hollow r=0 spinning oscillons and toroidal m=1 boson stars).",
+    "P2_monotonic_slow_bar_rotation": "Equatorial quadrupole angle theta_bar = 0.5*arg(<M_xy>) advances monotonically in the initial L_z direction for >= 5 half-turns (5*pi rad) by T=2000 and >= 10 half-turns (10*pi rad) by T=4000, with slow pattern speed Omega_bar / omega_0 < 0.25.",
+    "P3_sustained_eccentricity_and_spin": "Late-time carrier-averaged quadrupole ratio q2 = |<M_xy>|/<I_xy> >= 0.12 and |L_z(R=16)| > 0.15*|L_z(0)|, with late/mid retention q2(late)/q2(mid) > 0.5 over a 1000-unit window (not fast transient ringdown).",
+    "P4_3D_triaxial_shape": "Report all three eigenvalues (lam1 >= lam2 >= lam3) of the 3D energy second-moment tensor Q_ij = int e x_i x_j d^3x to establish genuine 3D rotating bar/triaxial geometry (lam1 > lam2).",
+    "P5_controls": [
+      "Single rest oscillon control: spherical (q2 < 0.01), E retention > 98% over T=2000.",
+      "Head-on (b=0, in-phase) control: |L_z| < 1e-6, axisymmetric late-time (q2 < 0.03), zero on-axis GW strain.",
+      "Out-of-phase (Delta_alpha = pi, same b, v) control: explicitly compare outcome against in-phase merger (testing opposite phase rule vs. Siemonsen & East 2023)."
+    ],
+    "P6_convergence_and_box": [
+      "Grid refinement check (dx=0.375 128^3 -> dx=0.25 192^3, reduced dt) reproduces bar survival, q2, and rotation period T_bar.",
+      "Larger-box / wider-sponge check (L=48 -> L=64 at fixed dx, sponge moved outward by +8 units) confirms bar is not sustained by reflected boundary waves."
+    ],
+    "P7_GW_siren": "Exact stress-energy quadrupole strain h_+(t) = int[(d_x phi)^2 - (d_y phi)^2] d^3x and h_x(t) = 2 int (d_x phi)(d_y phi) d^3x along spin axis z displays persistent circular polarization (h_+, h_x in quadrature) with sharp spectral peak at 2*Omega_bar and carrier sidebands near 2*omega_0 +/- 2*Omega_bar."
+  },
+  "falsification_rule": "If across both 3+1D models off-axis mergers rapidly circularize (q2 < 0.05 within <5 half-turns), fly apart, or fail grid-refinement or larger-box checks, report the negative result cleanly without parameter fudging."
+}

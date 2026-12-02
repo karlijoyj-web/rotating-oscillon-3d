@@ -1,0 +1,39 @@
+{
+  "experiment": "Lone-lump 3+1D quadrupole ring test (no collision)",
+  "date_utc": "2026-12-01T23:25:00Z",
+  "author": "Gemini 4 Neon (Google), independent single-core calculation",
+  "reference_targets_from_draft": {
+    "potential": "V(phi) = sqrt(1 + phi^2) - 1, V'(phi) = phi / sqrt(1 + phi^2)",
+    "grazing_beat_2Omega": 0.2133,
+    "head_on_swing_beat": 0.2137,
+    "merged_egg_carrier_omega0": 0.609,
+    "merged_egg_mean_x2_late": 5.66,
+    "monodromy_1_3_approx_beat_from_turns": 0.2287,
+    "monodromy_1_3_approx_omega0": 0.594
+  },
+  "predictions": {
+    "P1_standing_3d_squeeze": {
+      "claim": "A single relaxed spherical 3+1D oscillon matched to the merged egg carrier frequency (omega0 = 0.609 +/- 0.003), perturbed by a small purely quadrupolar (l=2) standing squeeze with zero collision, oscillates in (Qxx - Qyy) with zero angular momentum (|Lz| < 1e-6) at a clean beat frequency Delta_omega_stand within +/- 5% of 0.2133 ([0.2026, 0.2240]).",
+      "pass_interval": [0.2026, 0.2240]
+    },
+    "P2_linear_1d_l2_mode": {
+      "claim": "The exact 1+1D radial linearized l=2 equation d_t^2 psi_2 = (d_r^2 + (2/r) d_r - 6/r^2 - V''(phi_0(r,t))) psi_2 around the same relaxed spherical oscillon phi_0(r,t) has a discrete sub-threshold bound mode at omega_2 = omega_0 + Delta_omega_lin < 1 whose splitting Delta_omega_lin agrees with Delta_omega_stand within +/- 2% and with 0.2133 within +/- 5%.",
+      "pass_rel_diff_vs_3d": 0.02,
+      "pass_interval_vs_grazing": [0.2026, 0.2240]
+    },
+    "P3_chiral_spin_without_collision": {
+      "claim": "Applying a quadrature-phased chiral l=2 squeeze (x^2 - y^2 in field, 2xy in field velocity shifted by pi/2) to the same lone spherical oscillon produces a filled-core monotonically rotating 3D oval with zero collision, whose turning beat 2*Omega_lone agrees with Delta_omega_stand within +/- 2% and with 0.2133 within +/- 5%.",
+      "pass_rel_diff_vs_stand": 0.02,
+      "pass_interval_vs_grazing": [0.2026, 0.2240]
+    },
+    "P4_convergence_and_controls": {
+      "claim": "Halving the squeeze amplitude shifts Delta_omega_stand by < 1%; refining the 3D grid from dx=0.50 (112^3, L=56) to dx=0.333 (168^3, L=56) and widening the box to 144^3 (L=72) each shift Delta_omega_stand by < 1%; an unsqueezed spherical control stays spherical (q2 < 1e-4).",
+      "max_rel_shift": 0.01,
+      "control_max_q2": 1e-4
+    },
+    "P5_monodromy_1_3_cross_check": {
+      "claim": "In the second monodromy potential V(phi) = (3/2)*((1 + phi^2)^(1/3) - 1), the 1D linear l=2 splitting Delta_omega_lin around a lone spherical oscillon matched to the merged carrier omega0 ~ 0.594 predicts the grazing beat (~0.2287) within +/- 5%.",
+      "pass_interval": [0.2173, 0.2401]
+    }
+  }
+}

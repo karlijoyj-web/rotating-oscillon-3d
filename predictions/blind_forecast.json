@@ -1,0 +1,20 @@
+{
+  "experiment": "Blind Forecast of Spontaneous Radiative Spin-Up, Attractor Convergence & m=+4 Centrifugal Turnaround",
+  "date_locked": "2026-12-01",
+  "unseen_target_launch": {
+    "seed": "mono_a8.bin (V = sqrt(1+phi^2)-1)",
+    "grid": "128^3 L=64 dx=0.50 dt=0.0625 R_sp=26.0 R_near=15.0 R_far=22.0",
+    "params": "x0=11.0, b=7.0, vx=0.15, in-phase (+1)",
+    "only_data_seen_before_lock": "t in [0, 600] (blind_early_b70_v15.csv): E(600)=6749.8, Lz(600)=90.42, w0(600)=0.6100, 2*Omega_bar(600)=0.2120"
+  },
+  "blind_predictions": {
+    "B1_spontaneous_radiative_spinup": "Because Lz(600)=90.4 sits below the radiative fixed-point attractor Lz*~140-165 at E~6500-6750, after merger transients clear (t>800), the counter-rotating m=-2 wave (3*w0 - 2*Omega) will overpower m=+4 and m=+6, driving NEGATIVE net angular-momentum flux (<PhiN_tot> < 0 and <PhiF_tot> < 0) and SPONTANEOUSLY SPINNING Lz UP (dLz/dt > 0) to a peak Lz_peak >= 120 (net gain >= +20 above its post-transient minimum).",
+    "B2_turnaround_time_forecast": "Starting from E(600)=6750 with core radiative cooling rate -dE/dt ~ 0.157, the remnant will reach the critical m=+4 barrier-opening band (E* ~ 6160-6300, w0* ~ 0.618-0.622) around t_peak = 3900 +/- 1000 (strictly inside [2500, 5000], ~1500 time units EARLIER than the b=11 run). Across this turnaround, F_m4 will surge >= 2x from its early post-transient level, flipping <Phi_tot> from negative (spin-up) through zero to positive (spin-down) so Lz(t) bends downward for t > t_peak.",
+    "B3_wave_frequencies_and_delays": {
+      "spin_up_wave": "m=-2 at omega = 3*w0 - 2*Omega in [1.60, 1.66], proven OUTGOING by R=15->22 phase lag matching +k*dR within 0.15 rad and amplitude ratio |PsiF|/|PsiN| in [0.64, 0.72] (exact 1/r = 0.682).",
+      "turnaround_wave": "m=+4 at omega = w0 + 4*Omega in [1.04, 1.07] with R=15->22 flux arrival delay dt in [15, 26] (vs KG group delay dR/vg ~ 20-22, roughly 2x slower than m=+6 at omega ~ 1.27 with delay ~10-12)."
+    },
+    "B4_noether_closure": "Spherical Noether flux <PhiN_tot> and <PhiF_tot> account for -dLz/dt across BOTH the negative-flux spin-up phase and the positive-flux post-peak spin-down phase to within < 10% (or < 0.005 absolute in near-zero turnaround windows).",
+    "B5_grid_and_box_verification": "Re-running through the spin-up & turnaround window on BOTH fine 168^3 (dx=0.333, dt=0.04) and bigger box 144^3 (L=72, R_sp=30) reproduces spontaneous radiative spin-up (<Phi_tot> < 0, dLz/dt > 0) and turnaround quantitatively."
+  }
+}
