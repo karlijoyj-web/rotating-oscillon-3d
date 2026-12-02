@@ -154,3 +154,30 @@ The default run length is the one in the launch table. Use a fresh output filena
 **Who did what.** Karli J. brought the merger to the group and commissioned the independent checks. Gemini 4 Neon (Google) designed and ran the primary simulations and shell tests. Claude Opus 5.5 (Anthropic) predicted and measured the head-on swing, proposed the single-core and matched-window tests, and investigated prior work. A separate Gemini 4 Neon (Google) session recorded the two sets of predictions, built the radial and 3D single-core solvers, ran the squeezes and settling study, and made both four-panel audits. GPT-6.2 (OpenAI) wrote the independent merger evolution, checked the literature, recordings and predictions, and made the reading figures, movie and package.
 
 Code is available under MIT. Text, figures, movie and data are available under CC BY 4.0. [Licence](LICENSE.md)
+
+## The deep merger regains spin in a second solver
+
+*Added December 1, 2026.*
+
+In a second solver, the merged core regained spin as ripples carried angular momentum of the opposite sign away. We repeated the deep off-center collision (`mono_a10`, offset 12) through time 3,500. The table shows selected runs. To find the largest rise, we compared each 100-unit mean of angular momentum inside radius 15 after time 1,200 with the highest later mean.
+
+| Box width | Grid | Update / absorber | Spin before and after the rise | Largest rise |
+|---:|---:|---|---:|---:|
+| 64 | 128³ | 7-point / quadratic | +68.8 to +118.0 | +49.2 |
+| 72 | 144³ | 7-point / cubic | +8.0 to +10.2 | +2.2 |
+| 72 | 180³ | 7-point / quadratic | −15.6 to +131.1 | +146.7 |
+| 64 | 128³ | 19-point / quadratic | +6.2 to +101.2 | +95.0 |
+| 72 | 144³ | 19-point / quadratic | −84.9 to +112.1 | +197.0 |
+| 72 | 144³ | 19-point / cubic | +33.8 to +218.0 | +184.2 |
+| 72 | 180³ | 19-point / cubic | +36.6 to +253.6 | +217.0 |
+| 96 | 192³ | 19-point / quadratic | −53.7 to +127.2 | +180.9 |
+
+The first seven-point run missed the fourfold target (1.71×). Its wave estimate fell 31% short of the inner gain during its strongest 250-unit climb after time 1,200. The 144³ seven-point run with cubic damping ended with a 100-unit mean of −117.2 after its brief rise. Cubic damping follows the reference solver’s absorbing layer.
+
+**All nine 19-point collision runs rebounded.** Their largest gains ranged from **+84.8 to +231.9** and their peaks from **+101.2 to +253.6**. On the inner climb from +50 to +100, the waves accounted for the gain at each sphere to within 3.1% in all five 19-point runs with quadratic damping and 2% in the finer seven-point run at width 72.
+
+![On two grids the core regains spin. On the finer grid the gain inside each sphere tracks the gain inferred from its outgoing waves.](deep-rebound/two-sphere-balance.png)
+
+In the shaded interval on the finer 19-point grid, the inner spin rose from +50 to +100. At radius 15, the waves predicted a gain of **51.31** against **50.00** measured. At radius 22 over the same interval, they predicted **36.40** against **35.03** measured. Of wave orders 2, 4 and 6, order two carried the most negative angular momentum outward at both radii on both grids in the figure. Order four led during the +50 to +100 climb at width 96.
+
+**Can a lone core do this?** Five isolated cores started at +20. One used the collision seed `mono_a10`. Four used `w_A145`, chosen to match the remnant’s pulse frequency. The highest 100-unit average after time 200 was **+18.27**, below the **+80** target. All five ran to time 3,500. Their final 100-unit averages ranged from **−3.94 to +2.04**. A different kick could still produce a lone rebound. Whether the merged cores eventually approach a common spin remains open. [Other grids and lone-core curves](deep-rebound/rebound-and-lone-core.png) · [All 22 runs](deep-rebound/RESULT.md) · [Advance tests](deep-rebound/BEFORE.md) · [Replay instructions](deep-rebound/REPLAY.md)

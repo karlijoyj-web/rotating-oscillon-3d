@@ -1,0 +1,15 @@
+{
+  "kind": "merger",
+  "n": 180,
+  "width": 72.0,
+  "dx": 0.4,
+  "dt": 0.08333333333333333,
+  "end": 3500,
+  "epsilon": 0.0,
+  "initial_L15": 18061.79510880267,
+  "initial_E15": 12078.24005714764,
+  "threads": 6,
+  "operator": "isotropic",
+  "absorber": "reference",
+  "recorded_steps": 3500
+}
