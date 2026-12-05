@@ -6,18 +6,22 @@ A single field concentration in the polynomial $\phi^6$ model amplifies a small 
 
 ## The polynomial core
 
-The potential is $V(\phi)=\phi^2/2-\phi^4/4+\phi^6/24$. The field begins with a relaxed radial core and a signed quadrupole perturbation. With seed amplitude −0.030, its angular momentum inside radius 15 starts near +0.024 in both codes. The table gives the highest recorded value divided by the initial value through time 1,400. The independent full-duration records sample every two time units.
+The potential is $V(\phi)=\phi^2/2-\phi^4/4+\phi^6/24$. The field begins with a relaxed radial core and a signed quadrupole perturbation. With seed amplitude −0.030, its angular momentum inside radius 15 starts near +0.024 in both codes. The table divides the spin near time 600, and the highest recorded value through time 1,400, by the initial value. Grid spacing is width divided by points per side. The independent full-duration records sample every two time units.
 
-| Evolution | Width | Grid | Peak / start | Spin near 1,400 |
-|---|---:|---:|---:|---:|
-| Reference, fourth-order axial stencil | 64 | 112³ | 89.25 | 0.0772 |
-| Independent, 19-point stencil | 64 | 112³ | 45.76 | 1.1083 |
-| Independent | 80 | 140³ | 107.51 | 2.5619 |
-| Independent | 64 | 144³ | 69.58 | 0.4264 |
-| Independent | 80 | 180³ | 50.95 | 0.6806 |
-| Independent | 64 | 192³ | 95.91 | 0.0244 |
+| Evolution | Width | Grid | Growth by 600 | Peak / start | Spin near 1,400 |
+|---|---:|---:|---:|---:|---:|
+| Reference, fourth-order axial stencil | 64 | 112³ | 21.00 | 89.25 | 0.0772 |
+| Independent, 19-point stencil | 64 | 112³ | 4.07 | 45.76 | 1.1083 |
+| Independent | 80 | 140³ | 9.31 | 107.51 | 2.5619 |
+| Independent | 64 | 144³ | 22.41 | 69.58 | 0.4264 |
+| Independent | 80 | 180³ | 19.55 | 50.95 | 0.6806 |
+| Independent | 64 | 192³ | 24.39 | 95.91 | 0.0244 |
 
-The width-64 and width-80 runs at equal spacing place the absorber at radius 24. It is thicker in the wider box. The 192³ run also halves the time step. The peak height, timing and retained spin still depend on the numerical setup. In the reference half-amplitude run the peak-to-start ratio reaches **252.42** with four times less initial angular momentum. At the same amplitude and nominal grid the independent run reaches **27.27** by time 1,200. Both the large effect and the disagreement are visible in the data. The independent reflected seed reverses the spin, and the unperturbed core stays below $3\times10^{-15}$ through time 1,400. [Launch parameters](launches.csv) · [Independent traces](runs/) · [Reference traces and profiles](reference/)
+The width-64 and width-80 runs at equal spacing place the absorber at radius 24. It is thicker in the wider box. The 192³ run also halves the time step.
+
+The early growth is the reproducible part. By time 600 the reference and the three independent runs at spacing 0.44 or finer have multiplied their initial spin by 19.55 to 24.39. Fitted from time 200 to 600, the independent growth rates are 0.00480 to 0.00555 per unit time, against 0.00535 in the reference. The two independent runs at spacing 0.57 grow more slowly and unevenly. On 112³ the independent code also misses its own angular-momentum budget (below), so that spacing is under-resolved for this code. Both coarse runs were still near their largest values when their records ended.
+
+The later peak height, timing and retained spin still depend on the numerical setup. In the reference half-amplitude run the peak-to-start ratio reaches **252.42** with four times less initial angular momentum. Its spin grows 21.75 times by time 600, at an early rate of 0.00543 against 0.00535 at full amplitude, as expected for a small-signal instability. At the same amplitude the under-resolved independent 112³ run reaches **27.27** by time 1,200. The independent reflected seed reverses the spin, and the unperturbed core stays below $3\times10^{-15}$ through time 1,400. [Launch parameters](launches.csv) · [Independent traces](runs/) · [Reference traces and profiles](reference/)
 
 ## Where the angular momentum goes
 

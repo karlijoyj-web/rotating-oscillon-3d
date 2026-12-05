@@ -38,6 +38,16 @@ def main():
             j = l.argmax()
             print(f"{r['file']:24} initial {l[0]:.6f}  max {l[j]:.6f} at {d['t'][j]:.3f}"
                   f"  peak/start {l[j]/l[0]:.2f}  end {l[-1]:.6f}")
+    early = [("reference",f"d3_3d_phi6_{n}.csv","Lz15") for n in ("l2","half")]
+    early += [("runs",f"phi6-{n}.csv","L15")
+              for n in ("base","wide","fine","fine-wide","refined","half")]
+    for folder,name,col in early:
+        d = read(folder,name)
+        l = np.abs(d[col])
+        k = int(np.argmin(abs(d["t"]-600)))
+        fit = (d["t"] >= 200) & (d["t"] <= 600)
+        rate = np.polyfit(d["t"][fit],np.log(l[fit]),1)[0]
+        print(f"{name:24} growth by t={d['t'][k]:.2f} {l[k]/l[0]:6.2f}  rate 200-600 {rate:.5f}")
     base = read("runs","phi6-base.csv")
     mirrored = read("runs","phi6-mirror.csv")
     zero = read("runs","phi6-zero.csv")
