@@ -23,6 +23,33 @@ The early growth is the reproducible part. By time 600 the reference and the thr
 
 The later peak height, timing and retained spin still depend on the numerical setup. In the reference half-amplitude run the peak-to-start ratio reaches **252.42** with four times less initial angular momentum. Its spin grows 21.75 times by time 600, at an early rate of 0.00543 against 0.00535 at full amplitude, as expected for a small-signal instability. At the same amplitude the under-resolved independent 112³ run reaches **27.27** by time 1,200. The independent reflected seed reverses the spin, and the unperturbed core stays below $3\times10^{-15}$ through time 1,400. [Launch parameters](launches.csv) · [Independent traces](runs/) · [Reference traces and profiles](reference/)
 
+## The half-amplitude seed on finer grids
+
+Halving the kick to −0.015 cuts the initial angular momentum by a factor of four. At width 64 the original 252.42× result through time 1,200 becomes 258–260× on three finer reference grids. In the independent solver, two boxes tested at the same fine spacing both give more than 200×. At the matched fine spacing the wider box lowers the measured peak by about 18%. The large amplification survives. Quoting its size requires a radius, box and time interval.
+
+| Evolution | Width | Grid | Spin at 600 / start | Highest ratio through 1,200 | Highest observed through 1,650 |
+|---|---:|---:|---:|---:|---:|
+| Reference | 64 | 112³ | 21.75 | 252.42 | |
+| Reference | 64 | 144³ | 20.68 | 260.08 | |
+| Reference | 64 | 176³ | 19.68 | 260.03 | |
+| Reference | 64 | 192³ | 19.48 | 258.30 | 289.84 at 1,268 |
+| Independent | 64 | 144³ | 23.24 | 161.49 | |
+| Independent | 80 | 180³ | 20.27 | 99.03 | 113.66 at the last sample |
+| Independent | 64 | 192³ | 25.26 | 276.62 | 280.50 at 1,232 |
+| Independent | 80 | 240³ | 23.53 | 225.56 | 230.11 at 1,232 |
+
+The ratios use the signed angular momentum inside radius 15. The two finest independent boxes start with the same value, +0.00614811, the same spacing of one third, time step 1/16, and an absorber starting at radius 24. The width-80 absorber is thicker. At their respective peaks through 1,200 the integrated outward flux agrees with the change in enclosed angular momentum to within 1.9% and 2.3% at radius 15, and 2.9% and 3.0% at radius 22. The width-80, 180³ run has errors of 11.6% and 9.3%. The long independent records sample every half time unit. The peak in the coarser width-80 box is 96.08× when sampled every two units. The terminal entry for that box is a lower bound on its eventual peak. [Traces, ages and signed residuals](half-seed/summary.csv) · [Recompute the table](half-seed/score.py)
+
+Reproduce the equal-spacing width comparison from this folder. The two reference inputs after the potential number are the initial Gaussian amplitude and width. The next argument selects the quadrupole.
+
+```sh
+cc -O3 -DNTHREADS=6 reference/zoo.c -lm -lpthread -o /tmp/half-reference
+/tmp/half-reference 4 2 5 2 -.015 1650 192 /tmp/half-reference.csv
+python3 replay.py phi6 reference/seed-phi6.dat /tmp/half-64.csv --kick=-.015 --width 64 --n 192 --steps 16 --sponge 24 --end 1650 --sample .5
+python3 replay.py phi6 reference/seed-phi6.dat /tmp/half-80.csv --kick=-.015 --width 80 --n 240 --steps 16 --sponge 24 --end 1650 --sample .5
+python3 half-seed/score.py
+```
+
 ## Where the angular momentum goes
 
 On the independent 192³ grid, from launch to the sample nearest time 800, the field inside radius 15 gains **+1.431** and the waves carry **−1.470** outward. At radius 22 the corresponding values are **+1.494** and **−1.550**. The signed residuals are −2.7% and −3.7% of the associated gains. On 112³ the same test gives +0.066 and −0.132 at radius 15, and +0.131 and −0.196 at radius 22. The coarse grid has substantial angular-momentum error.

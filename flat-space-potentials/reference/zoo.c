@@ -8,7 +8,9 @@
 #include <string.h>
 #include <pthread.h>
 
+#ifndef NTHREADS
 #define NTHREADS 16
+#endif
 
 static inline double V_pot(double f, int pot) {
     double s = 1.0 + f*f;
