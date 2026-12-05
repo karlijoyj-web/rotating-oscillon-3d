@@ -1,0 +1,16 @@
+file,model,kick,n,width,steps,sponge,sample,end
+phi6-base.csv,phi6,-0.03,112,64,8,24,2,1400
+phi6-fine.csv,phi6,-0.03,144,64,8,24,2,1400
+phi6-wide.csv,phi6,-0.03,140,80,8,24,2,1400
+phi6-fine-wide.csv,phi6,-0.03,180,80,8,24,2,1400
+phi6-refined.csv,phi6,-0.03,192,64,16,24,2,1400
+phi6-half.csv,phi6,-0.015,112,64,8,24,2,1200
+phi6-mirror.csv,phi6,0.03,112,64,8,24,2,1400
+phi6-zero.csv,phi6,0,112,64,8,24,2,1400
+phi6-base-flux.csv,phi6,-0.03,112,64,8,24,0.25,1000
+phi6-refined-flux.csv,phi6,-0.03,192,64,16,24,0.25,1000
+tmodel-base.csv,tmodel,-0.08,112,64,8,24,2,2400
+tmodel-fine.csv,tmodel,-0.08,144,64,8,24,2,2400
+tmodel-wide.csv,tmodel,-0.08,140,80,8,24,2,2400
+tmodel-fine-wide.csv,tmodel,-0.08,180,80,8,24,2,2400
+tmodel-refined.csv,tmodel,-0.08,192,64,16,24,2,2400
