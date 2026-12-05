@@ -75,7 +75,9 @@ We gave a spherical core a small cosine quadrupole in the field and a sine quadr
 | [matched_fine](runs/matched_fine.csv) | 64 / 0.40 | 0.01620 | 0.58195 | 17.25 | -0.43 | -0.43 |
 | [matched_iso](runs/matched_iso.csv) | 64 / 0.50 | 0.01623 | 0.58253 | 16.90 | 2.04 | 2.04 |
 
-The matched seed with the 19-point stencil lost 14.88 units of inner spin from time 200 to the last complete average. The waves accounted for 14.71. With the seven-point stencil the same seed's inner loss was 18.39 and the measured waves accounted for 6.64. The late sign of the small residual angular momentum is sensitive to the stencil. The absent fourfold isolated gain held throughout all five kicked runs. A different initial distortion or radial state can still be tested.
+The matched seed with the 19-point stencil lost 14.88 units of inner spin from time 200 to the last complete average. The waves accounted for 14.71. With the seven-point stencil the same seed's inner loss was 18.39 and the measured waves accounted for 6.64. The late sign of the small residual angular momentum is sensitive to the stencil. The absent fourfold isolated gain held throughout all five kicked runs.
+
+**December 4 follow-up.** An isolated α = ½ core prepared at carrier 0.553 gained spin on the finer grids. For α = ⅓ at 0.53320, both solvers measured spin gain and the outward flow of opposite angular momentum. The matched controls above had a carrier near 0.582. The mechanism of the merger’s rebound at that frequency remains open. [Isolated-core runs and flux measurements](../isolated-spin/README.md)
 
 ## Calibration and provenance
 
