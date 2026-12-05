@@ -1,0 +1,35 @@
+{
+  "experiment": "Whale Hunt — Push A (2D Optical Binding, Third-Harmonic Rocket & Swimming Molecules) + Push B (3D Lone-Egg 3-Way Spin-Up Tie-Breaker)",
+  "date_locked": "2026-12-04",
+  "push_A_2d_molecules": {
+    "equation": "u_tt = lap(u) - 3.24 u + 0.30 u^3 - 0.03 u^5 (exact Repo 2 phi^6 model)",
+    "seed": "osc2d_eighth.bin (SHA-256 a9c9a84f55bd7a774199b931902be56b0bd4d500ff74d004bf2ecff452f7158c) evolved 1 exact period (T_ex=3.6921576) into osc2d_cycle.bin; quintic-tapered on r in [13, 18] so zero overlap at t=0",
+    "W2_A_phase_table": {
+      "setup": "Two identical eggs at (-d/2, 0) [Left, leads by Delta_alpha] and (+d/2, 0) [Right], d in {39.75, 40.40}, Delta_alpha in {30, 60, 90} deg, both grids dx=0.25 and dx=0.16, plus wider box L=144",
+      "directions": {
+        "d=39.75": {"30deg": "LEFT (F_cm < 0)", "60deg": "ZERO (|F_cm| < 15% of 30deg)", "90deg": "RIGHT (F_cm > 0)"},
+        "d=40.40": {"30deg": "RIGHT (F_cm > 0)", "60deg": "ZERO (|F_cm| < 15% of 30deg)", "90deg": "LEFT (F_cm < 0)"}
+      },
+      "equal_power_30_vs_90": "3*w0 radiated power at 30 deg and 90 deg agrees within 2%, with recoil fraction |F_cm|/(P_3w0) ~ 3-6%",
+      "noether_closure": "Enclosed momentum rate dP_x/dt matches wave flux -Phi_Px within 5%"
+    },
+    "W2_B_asymmetric_drain": {
+      "law": "P_2 - P_1 ~ 2*P_single * sin(3*Delta_alpha) * Y_0(k_3*d + delta)",
+      "predictions": "P_2 - P_1 vanishes at 0 deg and 60 deg; flips sign cleanly between 30 deg and 90 deg and between d=39.75 and d=40.40; drives secular carrier-phase drift d(Delta_alpha)/dt in long rocket runs"
+    },
+    "W2_C_optical_binding_ladder": {
+      "setup": "In-phase (Delta_alpha = 0) sweep across d in [38.8, 41.8] where Yukawa tail < 2% of radiative force",
+      "predictions": "Inter-egg binding force F_bind(d) = 0.5*(F_2 - F_1) alternates sign every half wavelength (lam_3/2 ~ 0.657), yielding >= 2 consecutive stable equilibrium rungs spaced by lam_3 = 1.314 +/- 0.04, fitted by A*Y_1(k_3*d + delta) with universal phase shift delta ~ 0.35-0.40 rad matching Repo 2; inward/outward nudges (+/- 0.15) around a stable rung d* accelerate back toward d* on both grids and in a wider box",
+      "scattering_test": "Direct 3*w0 plane-wave scattering off one single oscillon yields s-wave phase shift delta_0(3*w0) matching Repo 2's shift 0.35-0.40 rad within +/- 0.12 rad"
+    },
+    "W2_D_swimming_molecule": {
+      "setup": "At a verified stable optical-binding rung d*, launch Delta_alpha = +15 deg vs +105 deg (left egg leads in BOTH), plus +/- 0.15 nudges around d*",
+      "predictions": "Both 15 deg and 105 deg produce the SAME restoring bond force (within 15%) pulling nudged gaps back toward d*, while accelerating the pair midpoint X_cm in OPPOSITE directions (F_cm(15) = -F_cm(105) within 10%, surviving finer grid and wider box)"
+    }
+  },
+  "push_B_3d_spinup_tiebreaker": {
+    "B1_floquet_scan": "1D radial l=2 linear perturbation scan across A_init / carrier omega_0 in monodromy alpha=1/2, alpha=1/3, and phi^6 measuring exact linear l=2 growth/decay rate Gamma_2(omega_0) and outgoing 3*w0 - dw2 vs 3*w0 + dw2 ratio; if any band has Gamma_2 > 0, test opposite tiny 3D seeds +/- eps, +/- eps/2 for identical exponential growth rate",
+    "B2_big_bar_lone_egg": "Uncollided lone w_A145 / mono_a10 core given merger-sized l=2 rotating bar (q2 ~ 0.15-0.25, Lz ~ 80-200) evolved to T=3500 with two-shell Noether probes",
+    "B3_breathing_lone_egg": "Uncollided lone w_A145 core given pure spherical l=0 radial squeeze (zero spin!) OR axisymmetric l=2, m=0 polar squeeze (zero spin!) plus tiny +20 spin seed evolved to T=3500; PASS for unlocking lone-egg spin-up if Delta Lz >= +40 accounted for by negative outgoing wave flux within 5%"
+  }
+}

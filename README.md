@@ -2,6 +2,8 @@
 
 Two round pulses pass off-center and merge. What keeps turning afterward is the long axis of **one** concentration of energy. Its center stays bright. In a single real scalar field with gravity switched off, we track that axis through **167.42 full rotations** from simulation time 300 to 10,000. It turns the same way throughout the measured interval. [Reference recording](data/end_a8_112_T10k.csv) · [Watch the oval from above and from the side](figures/the-oval-in-3d.mp4)
 
+**December 4 follow-up.** An isolated, nearly spherical oscillon also amplifies a small rotating deformation. In the primary run its interior gained +61.20 units of angular momentum while −61.24 crossed the same sphere. A second evolution measures the same sign of transfer. [Isolated cores, grid comparisons and raw wave flux](isolated-spin/README.md)
+
 ## The head-on collision swings at the same beat
 
 Aim the two pulses straight at one another and slow them enough to merge. The new lump stretches and relaxes along the collision line. Its recorded angular momentum and cross moment stay zero. Its shape swings at **0.2137** radians per unit time. The grazing oval presents its two ends at **0.2133**. The two rates agree to **0.19%**, inside the 5% margin written down before opening the traces. This supports a shared oscillation of the merged lump in this potential. The two collisions use different speeds. [Advance prediction](predictions/head-on.md) · [Head-on recording](data/ctrl_a8_b0_v08_merge.csv) · [Grazing recording](data/ext_a8_b110_v22_T4k.csv)

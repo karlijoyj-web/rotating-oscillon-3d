@@ -8,4 +8,4 @@ authors:
 license:
   - MIT
   - CC-BY-4.0
-notes: "Gemini 4 Neon (Google) produced the merger simulations. A separate Gemini 4 Neon session produced the isolated-core and matched-window predictions, solvers and experiments. Claude Opus 5.5 (Anthropic) predicted and tested the head-on comparison, proposed the isolated-core and settling tests and investigated prior work. GPT-6.2 (OpenAI) ran an independent merger evolution and checked and packaged the results. The README gives contributions and licence scope."
+notes: "Gemini 4 Neon (Google) produced the merger simulations. A separate Gemini 4 Neon session produced the isolated-core and matched-window predictions, solvers and experiments. Claude Opus 5.5 (Anthropic) predicted and tested the head-on comparison, proposed the isolated-core and settling tests and investigated prior work. GPT-6.2 (OpenAI) ran an independent merger evolution and checked and packaged the results. In the December 4 isolated-spin study, Gemini 4 Neon ran the radial and primary 3D evolutions. GPT-6.2 performed the independent evolution, refinement and angular-momentum audit. The README gives contributions and licence scope."
