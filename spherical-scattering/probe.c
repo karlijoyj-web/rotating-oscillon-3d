@@ -64,8 +64,9 @@ static void fit_l2(const double *r, int i1, int i2, double k,
 }
 
 /* m_sign = -1 drives m=-2 (e^{+i w t}), m_sign = +1 drives m=+2 (e^{-i w t})! */
-static void probe_one(const char *seed_path, const char *tag, double w_in, int m_sign,
-                      double dr, double R_max, double R_sp, double T_tot, int half_source) {
+static void measure(const char *seed_path, const char *tag, double w_in, int m_sign,
+                    double dr, double R_max, double R_sp, double T_tot, int half_source,
+                    double partner) {
     int N = (int)llround(R_max / dr);
     double dt = (dr < 0.04) ? 0.006 : 0.012;
     double *r=calloc(N,8), *gam=calloc(N,8), *u0=calloc(N,8), *ut0=calloc(N,8);
@@ -98,6 +99,8 @@ static void probe_one(const char *seed_path, const char *tag, double w_in, int m
     double *k1[6],*k2[6],*k3[6],*k4[6],*tmp[6];
     for(int j=0;j<6;j++){k1[j]=calloc(N,8);k2[j]=calloc(N,8);k3[j]=calloc(N,8);k4[j]=calloc(N,8);tmp[j]=calloc(N,8);}
     double *mr=calloc(N,8), *mi=calloc(N,8);
+    double *pr=calloc(N,sizeof(double)), *pi=calloc(N,sizeof(double));
+    double conversion[2][2] = {{0}};
 
     double T_dem = T_tot - 600.0;
     long steps = (long)llround(T_tot/dt), s_dem = (long)llround(T_dem/dt);
@@ -108,6 +111,7 @@ static void probe_one(const char *seed_path, const char *tag, double w_in, int m
         memcpy(u,u0,N*8); memcpy(ut,ut0,N*8);
         memset(wR,0,N*8); memset(wRt,0,N*8); memset(wI,0,N*8); memset(wIt,0,N*8);
         memset(mr,0,N*8); memset(mi,0,N*8);
+        memset(pr,0,N*sizeof(double)); memset(pi,0,N*sizeof(double));
         double wsum=0, psum=0; int np=0;
         for (long s = 0; s < steps; s++) {
             double t0=s*dt, tm=t0+0.5*dt, t1=t0+dt;
@@ -135,31 +139,79 @@ static void probe_one(const char *seed_path, const char *tag, double w_in, int m
                     mr[i] += win*(wR[i]*c - wI[i]*sn);
                     mi[i] += win*(wI[i]*c + wR[i]*sn);
                 }
+                if (partner > 1) {
+                    const double cp = cos(partner*t1), sp = -m_sign*sin(partner*t1);
+                    for (int i=i1; i<=i2; ++i) {
+                        pr[i] += win*(wR[i]*cp - wI[i]*sp);
+                        pi[i] += win*(wI[i]*cp + wR[i]*sp);
+                    }
+                }
                 wsum += win;
                 double wRr=(wR[i_flx+1]-wR[i_flx-1])/(2*dr), wIr=(wI[i_flx+1]-wI[i_flx-1])/(2*dr);
                 psum += (wR[i_flx]*wIr - wI[i_flx]*wRr); np++;
             }
         }
-        for (int i = i1; i <= i2; i++) { mr[i]/=wsum; mi[i]/=wsum; }
+        for (int i = i1; i <= i2; i++) {
+            mr[i]/=wsum; mi[i]/=wsum; pr[i]/=wsum; pi[i]/=wsum;
+        }
         for (int legacy = 0; legacy <= 1; ++legacy) {
             double plus, minus;
             fit_l2(r, i1, i2, k_w, mr, mi, legacy, &plus, &minus);
             amp[legacy][with_osc] = m_sign < 0 ? minus/plus : plus/minus;
+            if (partner > 1) {
+                const double incoming = m_sign < 0 ? plus : minus;
+                const double kp = sqrt(partner*partner - 1);
+                double partner_plus, partner_minus;
+                fit_l2(r,i1,i2,kp,pr,pi,legacy,&partner_plus,&partner_minus);
+                const double outgoing = m_sign < 0 ? partner_plus : partner_minus;
+                conversion[legacy][with_osc] = (kp/k_w)*pow(outgoing/incoming,2);
+            }
         }
         for (int i = 0; i <= i_flx; i++)
             bulk[with_osc] += (wI[i]*wRt[i] - wR[i]*wIt[i])*dr;
         if (with_osc) flux = psum/np;
     }
-    printf("%s,%d,%.3f,%.0f,%.0f,%.9f,%.9f,%.9f,%.9f,%.7f,%.7f,%.7f\n",
+    if (partner > 1) {
+        printf("%s,%d,%.3f,%.3f,%.0f,%.0f,%.9f,%.9g,%.9g,%.9g\n",
+               tag,2*m_sign,w_in,partner,T_dem,T_tot,amp[0][1]/amp[0][0],
+               conversion[0][1],conversion[1][1],conversion[0][0]);
+    } else printf("%s,%d,%.3f,%.0f,%.0f,%.9f,%.9f,%.9f,%.9f,%.7f,%.7f,%.7f\n",
            tag,2*m_sign,w_in,T_dem,T_tot,amp[0][1]/amp[0][0],amp[1][1]/amp[1][0],
            amp[0][0],amp[0][1],flux,bulk[0],bulk[1]);
     fflush(stdout);
     free(r);free(gam);free(u0);free(ut0);free(u);free(ut);free(wR);free(wRt);free(wI);free(wIt);free(mr);free(mi);
+    free(pr); free(pi);
     for(int j=0;j<6;j++){free(k1[j]);free(k2[j]);free(k3[j]);free(k4[j]);free(tmp[j]);}
 }
 
+static void probe_one(const char *seed, const char *tag, double w, int m,
+                      double dr, double extent, double absorber, double end, int half_source) {
+    measure(seed,tag,w,m,dr,extent,absorber,end,half_source,0);
+}
+
+static void reciprocal_pair(const char *seed, const char *tag, double low,
+                            double dr, double extent, double absorber, double end) {
+    int half_source = (int)llround(1.25/dr);
+    measure(seed,tag,1.547,-1,dr,extent,absorber,end,half_source,low);
+    measure(seed,tag,low,1,dr,extent,absorber,end,half_source,1.547);
+}
 
 int main(int argc, char **argv) {
+    if (argc == 3 && strcmp(argv[2],"--partners") == 0) {
+        puts("grid,m,drive,partner,start,end,elastic_amplitude,converted_action_flux,legacy_action_flux,vacuum_action_flux");
+        reciprocal_pair(argv[1],"base",1.049,.05,56,36,1200);
+        reciprocal_pair(argv[1],"base",1.047,.05,56,36,1200);
+        reciprocal_pair(argv[1],"base",1.051,.05,56,36,1200);
+        reciprocal_pair(argv[1],"wide",1.049,.05,80,54,1200);
+        reciprocal_pair(argv[1],"fine",1.049,.025,56,36,1200);
+        reciprocal_pair(argv[1],"wide",1.047,.05,80,54,1200);
+        reciprocal_pair(argv[1],"fine",1.047,.025,56,36,1200);
+        reciprocal_pair(argv[1],"base",1.049,.05,56,36,2400);
+        reciprocal_pair(argv[1],"base",1.049,.05,56,36,4800);
+        measure(argv[1],"off",1.547,-1,.05,56,36,1200,25,1.965);
+        measure(argv[1],"mirror",1.547,1,.05,56,36,1200,25,1.049);
+        return 0;
+    }
     if (argc != 2) {
         fprintf(stderr, "Usage: %s radial_profile.dat > paired.csv\n", argv[0]);
         return 1;
