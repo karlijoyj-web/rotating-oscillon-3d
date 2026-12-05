@@ -1,0 +1,7 @@
+# Wave-direction and full-sphere check
+
+The earlier electric-curvature comparison tracked a signal between axial detectors. To check its direction of propagation and its dependence on viewing angle, repeat the original-profile runs with the magnetic part of the Weyl tensor and angular sampling. Fix these comparisons before reading the new signals.
+
+Use the two original couplings, the original kick, and a no-kick control at the stronger coupling. Put extraction spheres at radii 36, 48 and 60. The stronger run and its control have outer radius 80, and the lower-coupling run has outer radius 70. Follow to time 124. Use two independent angular quadratures, 4 by 8 and 8 by 16, plus an axial direction with zero integration weight. The monopole delay refers all radii to the same radius-24 clock. Compare the first two 28-unit windows and flag those outside the flat-space boundary round-trip estimate.
+
+For a wave traveling outward in the independently calibrated conventions, $B_+=E_\times$ and $B_\times=-E_+$. Use the half-sum producing the outgoing component and the half-difference producing the incoming one. Compare their squared amplitudes, the circular polarization on the original axis, and the angularly integrated, area-weighted band-energy proxy over 0.05–0.60. Publish both angular orders and the spherical floor. Finite-radius stress and curvature can contain nonradiative fields. The angular integral is a finite-radius proxy for the emitted energy in the chosen time window.

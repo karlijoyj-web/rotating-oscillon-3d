@@ -1,0 +1,31 @@
+{
+  "cadence": 0.25,
+  "scan": 4.0,
+  "mask": 1.5,
+  "mask_from": 14.0,
+  "radii": [
+    12,
+    18,
+    24
+  ],
+  "geodesic": false,
+  "follow_horizon": false,
+  "save_every": 2,
+  "n": 125,
+  "dx": 0.8,
+  "levels": [
+    101,
+    81
+  ],
+  "G": 8.5e-05,
+  "kick": -0.15,
+  "end": 54,
+  "engine": "exterior-engine",
+  "initial": {
+    "psi_max": 1.1518366093245564,
+    "iterations": 22,
+    "last_change": 9.264944367259886e-10,
+    "ADM_mass_length": 1.1095128028831922
+  },
+  "seed_sha256": "3172035680a714f820dd7de981eb70e9ae359a90a506ce7b3b41ab898ac5511a"
+}

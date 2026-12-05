@@ -1,0 +1,3 @@
+spacing 1, relative plane-wave error 0.0522086
+spacing 0.5, relative plane-wave error 0.01326256
+spacing 0.25, relative plane-wave error 0.00332903

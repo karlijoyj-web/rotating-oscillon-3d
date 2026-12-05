@@ -1,0 +1,30 @@
+{
+  "cadence": 0.5,
+  "scan": 4.0,
+  "mask": 0,
+  "mask_from": null,
+  "radii": [
+    12,
+    18,
+    24
+  ],
+  "geodesic": false,
+  "follow_horizon": false,
+  "save_every": 2,
+  "n": 125,
+  "dx": 0.8,
+  "levels": [
+    101
+  ],
+  "G": 2e-06,
+  "kick": -0.15,
+  "end": 84,
+  "engine": "2026-12-04-grazing-gravity",
+  "initial": {
+    "psi_max": 1.002285656511371,
+    "iterations": 4,
+    "last_change": 6.803881902328612e-10,
+    "ADM_mass_length": 0.017665150552881113
+  },
+  "seed_sha256": "3172035680a714f820dd7de981eb70e9ae359a90a506ce7b3b41ab898ac5511a"
+}

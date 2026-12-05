@@ -1,0 +1,7 @@
+run,reference,radius,original_geometry_prefix_equal,original_polar_prefix_equal,axial_correlation,axial_relative_rms,wave_samples
+sky-strong,headline-far,36.0,1,1,0.9995281165648497,0.03486306959141153,113
+sky-strong,headline-far,48.0,1,1,0.9997201385611021,0.02897603314774746,113
+sky-strong,headline-far,60.0,1,1,0.9997780285993509,0.026787269371598737,113
+sky-baseline,baseline-wide,36.0,1,1,0.9952478856230624,0.10517513213163172,113
+sky-baseline,baseline-wide,48.0,1,1,0.9995992987721013,0.039554982823218315,113
+sky-baseline,baseline-wide,60.0,1,1,0.9997876542750587,0.03396961319374718,113

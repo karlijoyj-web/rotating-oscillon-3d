@@ -1,0 +1,1 @@
+Both azimuthal spin integrals matched the prescribed angular momentum on nine analytic spheres.
