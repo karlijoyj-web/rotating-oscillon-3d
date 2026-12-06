@@ -1,0 +1,29 @@
+{
+  "vacuum_spectrum_error": 1.927030577697837e-13,
+  "driven_matrix_gain": 1.0708164056741802,
+  "driven_scalar_gain": 1.0708161669362495,
+  "outgoing_mode_current": {
+    "detector": 15,
+    "spin_start": 1.0,
+    "spin_change": 0.01605743443359997,
+    "integrated_outward_flux": -0.01606957956011313,
+    "fractional_closure": 0.0007563553544858741
+  },
+  "archived_seed": {
+    "crossings": [
+      20.732377342629515,
+      32.360592675760095,
+      44.33848172906457,
+      55.93986413664039
+    ],
+    "relative_changes": [
+      0.2226018287148662,
+      0.19849211358279362,
+      0.2379328831002673
+    ]
+  },
+  "direct_return_32_beats": [
+    1.3848076338720002e-08,
+    1.3902723491599213e-08
+  ]
+}
