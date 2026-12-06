@@ -2,7 +2,7 @@
 
 These numerical experiments were directed by one person working with AI models, with no physicist on the project. The results have not been peer reviewed. [Credits](CITATION.cff)
 
-**Start with one oscillon.** Give a nearly round, pulsing lump of field a weak rotating nudge and let it evolve alone in flat space. By time 2,500, the field inside radius 22 had gained 61.20 units of angular momentum. Waves carried 61.24 units out through that sphere in the opposite direction. Reversing the nudge reversed both signs. The round control stayed at numerical zero. [Signed measurements, controls and prior work](isolated-spin/README.md)
+**Start with one oscillon.** Give a nearly round, pulsing lump of field a weak rotating nudge and let it evolve alone in flat space. In the primary run, by time 2,500, the field inside radius 22 had gained 61.20 units of angular momentum. Waves carried 61.24 units out through that sphere in the opposite direction. Reversing the nudge reversed both signs. The round control stayed at numerical zero. [Signed measurements, controls and prior work](isolated-spin/README.md)
 
 ![Enclosed spin on four grids and the signed angular momentum carried through two spheres](isolated-spin/spin-comparison.png)
 
