@@ -6,6 +6,8 @@ A weak rotating quadrupole grows on a repeating spherical core in the 3D monodro
 
 ## Which field repeats?
 
+A [frequency scan and comparison with the drifting 3D cores](frequency-scan/README.md) follows this quadrupole across the measured beats in both the monodromy and polynomial models.
+
 We evolved the archived spherical initial data in one radial dimension out to radius 128. After time 15, the center crossed zero in the rising direction four times. Between those crossings the field and velocity inside radius 15 changed by 22.26%, 19.85% and 23.79% in the norm defined below. Replaying any of those cycles would introduce a jump. [Cycle times and differences](results/controls.json) · [Original 3D study](../isolated-spin/README.md)
 
 We solved for a nearby time-symmetric field at the seed's fundamental frequency, ω = 0.53319631 (period 11.784). The field vanishes at the outer wall. Every odd harmonic from $3\omega$ up exceeds the unit vacuum mass, so the cavity admits standing radiation at these frequencies. The solved core differs from the original initial data by about 7% in a norm that includes the field, its radial derivative and its velocity, weighted by spherical volume. [Protocol](PROTOCOL.md)

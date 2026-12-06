@@ -33,11 +33,11 @@ def cosines(phase, count):
     return np.cos(np.outer(phase, np.arange(1, 2 * count, 2)))
 
 
-def fit(r, spacing, previous, count):
+def fit(r, spacing, previous, count, omega=OMEGA, force_fn=force, curvature_fn=curvature):
     size = len(r)
     lap = laplacian(size, spacing)
     harmonics = np.arange(1, 2 * count, 2)
-    square_frequency = (OMEGA * harmonics)**2
+    square_frequency = (omega * harmonics)**2
     samples = max(96, 6 * count)
     phase = (np.arange(samples) + 0.5) * np.pi / (2 * samples)
     cosine = cosines(phase, count)
@@ -48,14 +48,14 @@ def fit(r, spacing, previous, count):
 
     def residual(a):
         phi = (a / r[:, None]) @ cosine.T
-        return lap @ a + a * square_frequency - r[:, None] * (force(phi) @ projection)
+        return lap @ a + a * square_frequency - r[:, None] * (force_fn(phi) @ projection)
 
     for iteration in range(36):
         error = residual(values)
         if np.max(np.abs(error)) < 2e-10:
             return values
         phi = (values / r[:, None]) @ cosine.T
-        local = np.diag(square_frequency) - (curvature(phi)[:, None, :] * projection.T) @ cosine
+        local = np.diag(square_frequency) - (curvature_fn(phi)[:, None, :] * projection.T) @ cosine
         jacobian = radial_jac + sparse.block_diag(local, format="csc")
         step = spsolve(jacobian, -error.ravel(), permc_spec="NATURAL").reshape(values.shape)
         current = np.linalg.norm(error)

@@ -9,17 +9,22 @@ from scipy.sparse.linalg import spsolve
 from background import OMEGA, PERIOD, cosines, curvature
 
 
-def outgoing_ratio(s, channels, radius, h):
+def outgoing_ratio(s, channels, radius, h, omega=OMEGA):
     # u=r*delta_phi_2 outside the matching sphere. Positive Re(s)
     # selects the retarded branch by analytic continuation from a Laplace transform.
-    z = s + 2j * OMEGA * channels
+    z = s + 2j * omega * channels
     k = np.sqrt(1 + z*z)
+    # Across zero growth keep the open channels on the retarded sheet.
+    # Closed channels retain their exponentially decreasing radial solution.
+    reverse = (abs(z.imag) > 1) & (k.imag * z.imag < 0)
+    k = np.where(reverse, -k, k)
     kr = k * radius
     next_kr = k * (radius + h)
     return np.exp(-k*h) * (1 + 3/next_kr + 3/next_kr**2) / (1 + 3/kr + 3/kr**2)
 
 
-def pole(bg_r, a, radius, h, sidebands, seed_s, taper=4.0):
+def pole(bg_r, a, radius, h, sidebands, seed_s, taper=4.0, *,
+         omega=OMEGA, curvature_fn=curvature, allow_decay=False):
     r = h * np.arange(1, round(radius/h) + 1)
     modes = np.arange(-sidebands, sidebands+1)
     n = len(modes)
@@ -27,7 +32,7 @@ def pole(bg_r, a, radius, h, sidebands, seed_s, taper=4.0):
     coefficients = CubicSpline(np.r_[0., bg_r], np.vstack([np.zeros(a.shape[1]), a]),
                                axis=0)(r) / r[:, None]
     phases = np.arange(1024) * np.pi/1024
-    v = curvature(coefficients @ cosines(phases, a.shape[1]).T)
+    v = curvature_fn(coefficients @ cosines(phases, a.shape[1]).T)
     if taper:
         blend = np.clip((r - (radius-taper))/taper, 0, 1)
         window = (1 + np.cos(np.pi*blend))/2
@@ -45,8 +50,8 @@ def pole(bg_r, a, radius, h, sidebands, seed_s, taper=4.0):
 
     def evaluate(x, return_mode=False):
         s = complex(*x)
-        diagonal = -np.tile((s + 2j*OMEGA*modes)**2, len(r))
-        diagonal[-n:] += outgoing_ratio(s,modes,radius,h) / h**2
+        diagonal = -np.tile((s + 2j*omega*modes)**2, len(r))
+        diagonal[-n:] += outgoing_ratio(s,modes,radius,h,omega) / h**2
         matrix = operator + sparse.diags(diagonal,format="csc")
         vector = np.empty(size,complex)
         vector[anchor] = 1
@@ -60,13 +65,13 @@ def pole(bg_r, a, radius, h, sidebands, seed_s, taper=4.0):
 
     fit = root(evaluate, [seed_s.real,seed_s.imag], tol=1e-10)
     vector = evaluate(fit.x,return_mode=True)
-    if not fit.success or row_errors[-1] > 1e-7 or fit.x[0] <= 0:
+    if not fit.success or row_errors[-1] > 1e-7 or (fit.x[0] <= 0 and not allow_decay):
         raise RuntimeError(f"Outgoing root: {fit.message}, residual {row_errors[-1]}, exponent {fit.x}")
     s = complex(*fit.x)
     return {"background_radius": bg_r[-1]+bg_r[0], "background_spacing": bg_r[0],
             "background_harmonics": a.shape[1],
             "match_radius":radius, "taper":taper,"spacing":h,"sidebands_each_side":sidebands,
-            "growth_per_time":s.real,"frequency":s.imag,"multiplier_per_beat":np.exp(s.real*PERIOD),
+            "growth_per_time":s.real,"frequency":s.imag,"multiplier_per_beat":np.exp(s.real*2*np.pi/omega),
             "max_equation_residual":row_errors[-1]},vector
 
 
