@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from background import PERIOD, archived_cycles, free_return, solve, verify
-from floquet import analyze, controls
+from background import PERIOD, archived_cycles, free_return, return_series, solve, verify
+from floquet import analyze, controls, damping
 from outgoing import mode_current, pole
 from spin import coefficients, compile_trace, evolve, launch
 
@@ -100,6 +100,13 @@ def run(output):
     check["outgoing_mode_current"] = outgoing_current
     check["archived_seed"] = archived_cycles()
     check["direct_return_32_beats"] = free_return(*backgrounds[40,0.125,47],32)
+    # Post-protocol comparison: apply absorption to the spherical field itself.
+    r, a = backgrounds[main]
+    beats = [1, 16, 32, 64, 128, 160]
+    check["spherical_boundary_release"] = {
+        "reflecting": return_series(r, a, beats),
+        "absorbing": return_series(r, a, beats, damping(r, 8)),
+    }
     (output/"controls.json").write_text(json.dumps(check,indent=2)+"\n")
 
 

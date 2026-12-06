@@ -25,5 +25,83 @@
   "direct_return_32_beats": [
     1.3848076338720002e-08,
     1.3902723491599213e-08
-  ]
+  ],
+  "spherical_boundary_release": {
+    "reflecting": [
+      {
+        "beat": 1,
+        "core_mismatch": 2.831486186486435e-08,
+        "full_mismatch": 2.8313277764045962e-08,
+        "core_norm_ratio": 0.9999999988550915
+      },
+      {
+        "beat": 16,
+        "core_mismatch": 1.3801614130861991e-07,
+        "full_mismatch": 1.3899188486854844e-07,
+        "core_norm_ratio": 1.000000000323207
+      },
+      {
+        "beat": 32,
+        "core_mismatch": 2.7618995629684067e-07,
+        "full_mismatch": 2.7735248923288573e-07,
+        "core_norm_ratio": 1.0000000002456038
+      },
+      {
+        "beat": 64,
+        "core_mismatch": 5.624963761326449e-07,
+        "full_mismatch": 5.649920574772799e-07,
+        "core_norm_ratio": 1.0000000003523102
+      },
+      {
+        "beat": 128,
+        "core_mismatch": 1.1832142262703665e-06,
+        "full_mismatch": 1.188403459953519e-06,
+        "core_norm_ratio": 1.000000001932322
+      },
+      {
+        "beat": 160,
+        "core_mismatch": 1.507752794019357e-06,
+        "full_mismatch": 1.513950319484537e-06,
+        "core_norm_ratio": 1.0000000016328945
+      }
+    ],
+    "absorbing": [
+      {
+        "beat": 1,
+        "core_mismatch": 2.8314723925003293e-08,
+        "full_mismatch": 0.006204955838434607,
+        "core_norm_ratio": 0.9999999988525976
+      },
+      {
+        "beat": 16,
+        "core_mismatch": 0.013839327862789437,
+        "full_mismatch": 0.017860503578277183,
+        "core_norm_ratio": 0.9976932821947245
+      },
+      {
+        "beat": 32,
+        "core_mismatch": 0.056284023856850704,
+        "full_mismatch": 0.057248048036150107,
+        "core_norm_ratio": 0.9901666655289515
+      },
+      {
+        "beat": 64,
+        "core_mismatch": 0.28371409580299095,
+        "full_mismatch": 0.2841023530029674,
+        "core_norm_ratio": 0.8866675002360084
+      },
+      {
+        "beat": 128,
+        "core_mismatch": 1.7665253763944673,
+        "full_mismatch": 1.7664236027071458,
+        "core_norm_ratio": 0.8024941988991421
+      },
+      {
+        "beat": 160,
+        "core_mismatch": 1.7981428430766755,
+        "full_mismatch": 1.7981173562335595,
+        "core_norm_ratio": 0.8266338181937429
+      }
+    ]
+  }
 }

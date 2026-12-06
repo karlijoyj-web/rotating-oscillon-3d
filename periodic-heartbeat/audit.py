@@ -42,6 +42,12 @@ def audit(folder):
     p=records(folder,"outgoing-poles.csv")
     t=records(folder,"signed-traces.csv")
     c=json.loads((folder/"controls.json").read_text())
+    release = c["spherical_boundary_release"]
+    for boundary in ("absorbing", "reflecting"):
+        assert [row["beat"] for row in release[boundary]] == [1,16,32,64,128,160]
+    assert max(row["core_mismatch"] for row in release["reflecting"]) < 2e-6
+    assert 0.05 < release["absorbing"][2]["core_mismatch"] < 0.06
+    assert 0.81 < release["absorbing"][-1]["core_norm_ratio"] < 0.84
     assert (len(b),len(m),len(p),len(t))==(11,22,17,14*161)
     assert max(float(row["return_core"]) for row in b)<0.001
     fine=one(b,radius=40,spacing=0.0625,harmonics=47)

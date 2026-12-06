@@ -87,23 +87,39 @@ def core_norm(r, u, p):
     return np.sqrt(np.sum(r**2 * (phi**2 + (p / r)**2 + np.gradient(phi, r, edge_order=2)**2)))
 
 
-def free_return(r, a, beats=1):
+def return_series(r, a, beats, damping=None):
+    """Release a solved profile and measure its distance from the initial state at full beats."""
     total = len(r)
     field = a.sum(axis=1)
     lap = laplacian(total, r[0])
     inside = r < 15
+    drag = np.zeros_like(r) if damping is None else damping
+    core_initial = core_norm(r[inside], field[inside], np.zeros(inside.sum()))
+    full_initial = core_norm(r, field, np.zeros(total))
 
     def rhs(t, state):
         q, p = state[:total], state[total:]
-        return np.r_[p, lap @ q - r * force(q / r)]
+        return np.r_[p, lap @ q - r * force(q / r) - drag * p]
 
-    evolved = solve_ivp(rhs, (0, beats * PERIOD), np.r_[field, np.zeros(total)], method="DOP853",
-                        rtol=2e-11, atol=2e-12, t_eval=[beats * PERIOD])
+    times = PERIOD * np.asarray(beats)
+    evolved = solve_ivp(rhs, (0, times[-1]), np.r_[field, np.zeros(total)], method="DOP853",
+                        rtol=2e-11, atol=2e-12, t_eval=times)
     assert evolved.success
-    q, p = np.split(evolved.y[:, -1], 2)
-    return (core_norm(r[inside], (q-field)[inside], p[inside]) /
-            core_norm(r[inside], field[inside], np.zeros(inside.sum())),
-            core_norm(r, q-field, p) / core_norm(r, field, np.zeros(total)))
+    records = []
+    for beat, state in zip(beats, evolved.y.T):
+        q, p = np.split(state, 2)
+        records.append({
+            "beat": beat,
+            "core_mismatch": core_norm(r[inside], (q-field)[inside], p[inside]) / core_initial,
+            "full_mismatch": core_norm(r, q-field, p) / full_initial,
+            "core_norm_ratio": core_norm(r[inside], q[inside], p[inside]) / core_initial,
+        })
+    return records
+
+
+def free_return(r, a, beats=1):
+    record = return_series(r, a, [beats])[0]
+    return record["core_mismatch"], record["full_mismatch"]
 
 
 def archived_cycles():
