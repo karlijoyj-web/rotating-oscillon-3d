@@ -30,6 +30,8 @@ For each archived 3D grid, we measured rising zero crossings of the central fiel
 
 The measured clock gives almost the same early prediction on all four grids. Fitting the raw 3D log spin from 500 to 1,500 gives rates of 1.763, 1.572, 1.331 and 1.087 in units of $10^{-3}$ per time as spacing decreases. Late in the 256³ run, the spin slope passes through zero around frequency 0.556. The periodic prediction misses that turnover. The continuum 3D rate remains open. The calculation tracks one localized quadrupole branch over the sampled range. [Integrals on each background](results/integrals.csv) · [Archived 3D inputs](../../isolated-spin/runs/)
 
+A later one-tenth kick gives a late spin slope of 0.395 × 10⁻³ on 192³ and 0.751 × 10⁻³ on 256³. On the extended 192³ run, the core crossed 0.557 after its enclosed spin had reversed direction. [Weak-kick traces, predictions and signed fluxes](tiny-kick/README.md)
+
 ## Polynomial φ⁶
 
 We used $V=\phi^2/2-\phi^4/4+\phi^6/24$. For a periodic spherical field, the phase and amplitude of the radiation standing outside the core affect the reference solution. Fixing the open exterior harmonics of $r\phi$ to be proportional to $\cos(kr)$ gives a reproducible family. The rotating perturbation itself has an outgoing exterior in every pole calculation.
