@@ -1,12 +1,20 @@
-# A rotating oscillon from a grazing collision in three dimensions
+# Spin in isolated and merging oscillons
+
+These numerical experiments were directed by one person working with AI models, with no physicist on the project. The results have not been peer reviewed. [Credits](CITATION.cff)
+
+**Start with one oscillon.** Give a nearly round, pulsing lump of field a weak rotating nudge and let it evolve alone in flat space. By time 2,500, the field inside radius 22 had gained 61.20 units of angular momentum. Waves carried 61.24 units out through that sphere in the opposite direction. Reversing the nudge reversed both signs. The round control stayed at numerical zero. [Signed measurements, controls and prior work](isolated-spin/README.md)
+
+![Enclosed spin on four grids and the signed angular momentum carried through two spheres](isolated-spin/spin-comparison.png)
+
+- **How much can the middle gain?** In the monodromy model the spin inside radius 15 reached roughly 29 to 33 times its starting value on the primary and finest independent runs by time 4,500. With a half-amplitude seed in a different, polynomial model, the two finest independent boxes reached 277× and 226× by time 1,200. The T-model core reached its largest spin at launch. [Polynomial and T-model measurements](flat-space-potentials/README.md)
+- **What happens to an incoming wave?** A separately driven spherical core briefly amplifies either sense of rotation at the same pitch. A second outgoing pitch appears when the core is driven. [Mirror tests and matched frequency swaps](spherical-scattering/README.md)
+- **What happens with gravity?** A separate monodromy seed collapsed in an Einstein–scalar simulation. Its first measured horizon spin was about 0.020% of extremal. At stronger gravity the finite-radius estimates of outgoing slow-band wave energy rose by 34.9% and 39.5% between two equal windows after subtraction of the spherical control. [Initial mass, horizon and outgoing waves](einstein-seed/README.md)
+
+## A rotating oscillon from a grazing collision in three dimensions
 
 Two round pulses pass off-center and merge. What keeps turning afterward is the long axis of **one** concentration of energy. Its center stays bright. In a single real scalar field with gravity switched off, we track that axis through **167.42 full rotations** from simulation time 300 to 10,000. It turns the same way throughout the measured interval. [Reference recording](data/end_a8_112_T10k.csv) · [Watch the oval from above and from the side](figures/the-oval-in-3d.mp4)
 
-**December 4 follow-up.** A nearly spherical isolated core that pulses at 0.53320 amplifies a small rotating deformation. By t = 2,500 the field inside radius 22 gained +61.20 units of angular momentum while −61.24 crossed the sphere. By t = 4,500 the spin inside radius 15 reached 28.94 times its initial value in the primary run and 32.94 times its initial value on the finest independent grid. The growth rate still varies with grid spacing and solver. [Isolated cores, grid comparisons and wave flux](isolated-spin/README.md)
-
-**December 5 follow-ups.** In a polynomial φ⁶ model, an isolated core amplifies a seeded twist in two independent evolutions. The size of the peak varies with box and grid. A spherical core in a separate driven scattering calculation briefly amplifies either sense of rotation equally at the same frequency. [Polynomial and T-model comparison](flat-space-potentials/README.md) · [Spherical scattering and mirror controls](spherical-scattering/README.md)
-
-For the half-amplitude polynomial seed, the two finest independent boxes amplify the radius-15 spin by 226× and 277× through time 1,200. In a separate self-gravitating monodromy experiment, the twisted core and its spherical control both form trapped surfaces. The twisted core’s first dimensionless horizon spin is about 0.00020. A finite-radius, full-sphere measurement detects an outgoing quadrupole. At the stronger coupling, after subtracting the spherical control, its slow-band energy grows by 1.35–1.40× in two equal time windows at two radii. [Half-amplitude measurements](flat-space-potentials/README.md#the-half-amplitude-seed-on-finer-grids) · [Einstein evolution, horizon spin and independent wave extraction](einstein-seed/README.md)
+[Second solver and wider box](#what-survives-a-second-solver-and-a-wider-box) · [Predictions and outcomes](#the-predictions-beside-their-outcomes) · [Replay](#reproduce-the-result)
 
 ## The head-on collision swings at the same beat
 

@@ -10,6 +10,8 @@ For the three-dimensional calculation we specify the flat field velocity as conf
 
 The analytical angular momentum of these initial data is $J_{\rm ADM}=0.0003159832$ in geometric units. With the finest initial ADM mass 1.10977 this gives $J_{\rm ADM}/M_{\rm ADM}^2=0.00025657$. A horizon could acquire additional angular momentum if the exterior carried angular momentum with the opposite sign. Its actual spin is measured on the surface. The roughly 1% birth spin quoted for primordial black holes is a typical value in a radiation-era overdensity model. [Initial spin integral](launch_spin.py) · [Initial values](results/launch-spin.json) · [Cosmological spin distribution](https://arxiv.org/abs/1903.01179)
 
+The mass depends on how the field is placed in spacetime. Integrating the same scalar field and momentum on flat space, over the full tabulated profile and including the rotating nudge, gives $G E_{\rm flat}=0.74643$. The weak-field diagnostic above instead weights the potential by $1+\Phi_N$ inside radius 15. The finest relativistic launch has 1.487 times that mass. Dividing the initial angular momentum by $(G E_{\rm flat})^2$ would give **0.0567%**. This is a change of normalization of the initial data. The **0.020%** measurement comes from the horizon in the heavier relativistic evolution. A spinning evolution at a matched initial mass would be a separate test. [Mass calculation](launch_mass.py) · [Seeded and spherical values](results/launch-mass.json)
+
 ## Measuring the horizon
 
 Scan centered spheres for negative outward and inward future null expansions. Fit a positive radius depending on nine even angular modes through degree four to the outer zero of the outward expansion. Check the result on a denser angular grid with 1,536 quadrature directions and six axes. On the earliest refined cut, shrinking its radius by 10% makes every sampled outward expansion negative (maximum −0.0260). Enlarging it by 10% makes every sampled outward expansion positive (minimum +0.0304). The inward expansion is negative everywhere on the fitted cut (maximum −0.589). This locates a marginally outer trapped surface on the chosen slice. [Cropped metric and curvature arrays](results/witness-21.5.npz) · [Independent fit on that crop](results/witness-fit.json)
@@ -83,6 +85,7 @@ The three-dimensional evolution needs macOS, Apple Metal, a C/Objective-C compil
 python3 replay_run.py refined /tmp/oscillon-refined
 python3 horizon_spin.py engine results/witness-21.5.npz --gravity .000085
 python3 spin_test.py engine
+python3 launch_mass.py
 python3 intrinsic_spin.py --test
 python3 intrinsic_spin.py engine results/witness-21.5.npz results/witness-fit.json
 python3 curvature_test.py engine
@@ -99,4 +102,4 @@ python3 source_spectra.py --figure
 python3 check.py
 ```
 
-The scalar preparation and proposed spin and polarization tests came from Gemini 4 Neon (Google). GPT-6.2 (OpenAI) prepared the relativistic embedding, both gravity solvers, surface diagnostics, controls and comparisons.
+The scalar preparation and proposed spin and polarization tests came from Gemini 4 Neon (Google). GPT-6.2 (OpenAI) prepared the relativistic embedding, both gravity solvers, surface diagnostics, controls and comparisons. Claude Opus 5.5 (Anthropic) identified the difference between the initial relativistic mass and the mass inferred from the flat-space scalar energy.

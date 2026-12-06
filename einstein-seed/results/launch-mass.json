@@ -1,0 +1,12 @@
+{
+  "G": 8.5e-05,
+  "kick": -0.15,
+  "flat_spherical_energy": 8780.156331447039,
+  "flat_seeded_energy": 8781.582356244631,
+  "G_times_flat_spherical_energy": 0.7463132881729984,
+  "G_times_flat_seeded_energy": 0.7464345002807937,
+  "initial_ADM_mass": 1.1097684109442547,
+  "ADM_over_G_times_flat_seeded_energy": 1.4867592675938506,
+  "initial_J_over_ADM_mass_squared_percent": 0.025656611671398454,
+  "initial_J_over_flat_mass_squared_percent": 0.05671273731192925
+}
