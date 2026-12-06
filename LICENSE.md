@@ -6,7 +6,7 @@ These are the same terms as [rotating-oscillon-pair](https://github.com/karlijoy
 
 ## Code
 
-Every `.c`, `.py` and `.sh` file is under the MIT License:
+The MIT License below covers the project's source code, build and automation scripts, and formal proofs, regardless of file extension.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -16,4 +16,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Text, figure, film and data
 
-The project's text, figure, film and data, including the `.csv`, `.json` and `.bin` files, are under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The project's text, figures, films and research data are covered by [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+This includes binary snapshots (`.bin` and `.npz`) and numerical tables (`.csv` and `.dat`).
